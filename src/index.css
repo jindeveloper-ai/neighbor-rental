@@ -1,0 +1,28 @@
+:root {
+  --color-primary: #2d6a4f;
+  --color-secondary: #2563eb;
+  --color-background: #f5f1e8;
+  --color-text: #1f2937;
+  --color-border: #e5e7eb;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
