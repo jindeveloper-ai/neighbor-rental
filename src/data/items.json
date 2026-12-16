@@ -1,0 +1,257 @@
+{
+  "items": [
+    {
+      "itemid": "item-001",
+      "item_name": "충전 전동드릴 세트",
+      "category_id": "TOOL",
+      "description": "가정용 수리와 조립에 필요한 비트 포함",
+      "condition": "양호",
+      "daily_price": 4000,
+      "image_url": "/images/drill.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "사용 전 전원과 비트 상태를 확인하고, 보안경을 착용해 주세요."
+    },
+    {
+      "itemid": "item-002",
+      "item_name": "무선 임팩트 렌치",
+      "category_id": "TOOL",
+      "description": "자동차 타이어 교체와 강한 볼트 작업에 적합",
+      "condition": "양호",
+      "daily_price": 5000,
+      "image_url": "/images/drill.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "사용 전 전원과 비트 상태를 확인하고, 보안경을 착용해 주세요."
+    },
+    {
+      "itemid": "item-003",
+      "item_name": "3단 접이식 사다리",
+      "category_id": "TOOL",
+      "description": "가벼운 알루미늄 소재로 실내 작업에 편리해요",
+      "condition": "사용감 있음",
+      "daily_price": 2500,
+      "image_url": "/images/drill.jpg",
+      "rental_status": "대여중",
+      "usage_precautions": "사용 전 전원과 비트 상태를 확인하고, 보안경을 착용해 주세요."
+    },
+    {
+      "itemid": "item-004",
+      "item_name": "정밀 드라이버 세트",
+      "category_id": "TOOL",
+      "description": "가전과 작은 소품 수리에 쓰는 24종 세트",
+      "condition": "새 상품 수준",
+      "daily_price": 2000,
+      "image_url": "/images/drill.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "사용 전 전원과 비트 상태를 확인하고, 보안경을 착용해 주세요."
+    },
+    {
+      "itemid": "item-005",
+      "item_name": "고압 세척기",
+      "category_id": "TOOL",
+      "description": "베란다와 자전거 묵은 때를 시원하게 세척해요",
+      "condition": "양호",
+      "daily_price": 9000,
+      "image_url": "/images/drill.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "사용 전 전원과 비트 상태를 확인하고, 보안경을 착용해 주세요."
+    },
+    {
+      "itemid": "item-006",
+      "item_name": "2인용 경량 캠핑 텐트",
+      "category_id": "CAMPING",
+      "description": "설치가 쉬운 입문용 텐트와 전용 가방",
+      "condition": "양호",
+      "daily_price": 8000,
+      "image_url": "/images/tent.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "설치 장소를 확인하고, 사용 후 완전히 건조해 보관해 주세요."
+    },
+    {
+      "itemid": "item-007",
+      "item_name": "릴렉스 캠핑 의자",
+      "category_id": "CAMPING",
+      "description": "접이식 프레임과 휴대용 수납 가방 포함",
+      "condition": "양호",
+      "daily_price": 1500,
+      "image_url": "/images/chair.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "설치 장소를 확인하고, 사용 후 완전히 건조해 보관해 주세요."
+    },
+    {
+      "itemid": "item-008",
+      "item_name": "3계절 침낭",
+      "category_id": "CAMPING",
+      "description": "봄부터 가을까지 따뜻하게 사용할 수 있어요",
+      "condition": "양호",
+      "daily_price": 3000,
+      "image_url": "/images/tent.jpg",
+      "rental_status": "대여중",
+      "usage_precautions": "설치 장소를 확인하고, 사용 후 완전히 건조해 보관해 주세요."
+    },
+    {
+      "itemid": "item-009",
+      "item_name": "휴대용 가스 버너",
+      "category_id": "CAMPING",
+      "description": "야외 식사 준비에 간편한 케이스 포함 버너",
+      "condition": "양호",
+      "daily_price": 3500,
+      "image_url": "/images/tent.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "설치 장소를 확인하고, 사용 후 완전히 건조해 보관해 주세요."
+    },
+    {
+      "itemid": "item-010",
+      "item_name": "캠핑용 아이스박스",
+      "category_id": "CAMPING",
+      "description": "음료와 식재료를 시원하게 보관하는 24L 용량",
+      "condition": "사용감 있음",
+      "daily_price": 4000,
+      "image_url": "/images/tent.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "설치 장소를 확인하고, 사용 후 완전히 건조해 보관해 주세요."
+    },
+    {
+      "itemid": "item-011",
+      "item_name": "휴대용 블루투스 스피커",
+      "category_id": "ELECTRONICS",
+      "description": "야외에서도 오래가는 방수 스피커",
+      "condition": "양호",
+      "daily_price": 3000,
+      "image_url": "/images/speaker.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "젖은 손으로 조작하지 말고, 사용 후 전원을 끌 주세요."
+    },
+    {
+      "itemid": "item-012",
+      "item_name": "미니 빔프로젝터",
+      "category_id": "ELECTRONICS",
+      "description": "집에서 영화 감상하기 좋은 휴대용 프로젝터",
+      "condition": "양호",
+      "daily_price": 7000,
+      "image_url": "/images/speaker.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "젖은 손으로 조작하지 말고, 사용 후 전원을 끌 주세요."
+    },
+    {
+      "itemid": "item-013",
+      "item_name": "10인치 태블릿 PC",
+      "category_id": "ELECTRONICS",
+      "description": "영상 시청과 간단한 문서 작업에 유용해요",
+      "condition": "양호",
+      "daily_price": 6000,
+      "image_url": "/images/speaker.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "젖은 손으로 조작하지 말고, 사용 후 전원을 끌 주세요."
+    },
+    {
+      "itemid": "item-014",
+      "item_name": "액션캠 촬영 세트",
+      "category_id": "ELECTRONICS",
+      "description": "야외 활동을 담는 방수 카메라와 마운트",
+      "condition": "사용감 있음",
+      "daily_price": 5000,
+      "image_url": "/images/speaker.jpg",
+      "rental_status": "대여중",
+      "usage_precautions": "젖은 손으로 조작하지 말고, 사용 후 전원을 끌 주세요."
+    },
+    {
+      "itemid": "item-015",
+      "item_name": "삼각대 링 라이트",
+      "category_id": "ELECTRONICS",
+      "description": "촬영과 화상 통화에 쓰는 밝기 조절 조명",
+      "condition": "양호",
+      "daily_price": 2500,
+      "image_url": "/images/speaker.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "젖은 손으로 조작하지 말고, 사용 후 전원을 끌 주세요."
+    },
+    {
+      "itemid": "item-016",
+      "item_name": "스팀 청소기",
+      "category_id": "HOME",
+      "description": "바닥과 패브릭을 산뜻하게 관리해요",
+      "condition": "사용감 있음",
+      "daily_price": 6000,
+      "image_url": "/images/cleaner.jpg",
+      "rental_status": "대여중",
+      "usage_precautions": "사용 전 물통과 전원선을 확인하고, 어린이 손이 닿지 않게 사용해 주세요."
+    },
+    {
+      "itemid": "item-017",
+      "item_name": "소형 공기청정기",
+      "category_id": "HOME",
+      "description": "침실과 작은 방에 놓기 좋은 저소음 제품",
+      "condition": "양호",
+      "daily_price": 4500,
+      "image_url": "/images/cleaner.jpg",
+      "rental_status": "대여중",
+      "usage_precautions": "사용 전 물통과 전원선을 확인하고, 어린이 손이 닿지 않게 사용해 주세요."
+    },
+    {
+      "itemid": "item-018",
+      "item_name": "핸디형 스팀다리미",
+      "category_id": "HOME",
+      "description": "외출 전 옷 주름을 빠르게 펴는 휴대용 다리미",
+      "condition": "양호",
+      "daily_price": 3000,
+      "image_url": "/images/cleaner.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "사용 전 물통과 전원선을 확인하고, 어린이 손이 닿지 않게 사용해 주세요."
+    },
+    {
+      "itemid": "item-019",
+      "item_name": "습식 카펫 청소기",
+      "category_id": "HOME",
+      "description": "러그와 패브릭 소파의 얼룩을 세척해요",
+      "condition": "양호",
+      "daily_price": 8000,
+      "image_url": "/images/cleaner.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "사용 전 물통과 전원선을 확인하고, 어린이 손이 닿지 않게 사용해 주세요."
+    },
+    {
+      "itemid": "item-020",
+      "item_name": "접이식 다용도 테이블",
+      "category_id": "HOME",
+      "description": "손님맞이와 작업 공간에 두루 쓰는 테이블",
+      "condition": "사용감 있음",
+      "daily_price": 2000,
+      "image_url": "/images/cleaner.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "사용 전 물통과 전원선을 확인하고, 어린이 손이 닿지 않게 사용해 주세요."
+    },
+    {
+      "itemid": "item-021",
+      "item_name": "전동드릴",
+      "category_id": "TOOL",
+      "description": "가정용 전동드릴",
+      "condition": "양호",
+      "daily_price": 5000,
+      "image_url": "/images/drill.jpg",
+      "rental_status": "대여가능",
+      "usage_precautions": "사용 전 전원과 비트 상태를 확인하고, 보안경을 착용해 주세요."
+    },
+    {
+      "itemid": "item-022",
+      "item_name": "캠핑 의자",
+      "category_id": "CAMPING",
+      "description": "접이식 캠핑 의자",
+      "condition": "양호",
+      "daily_price": 3000,
+      "image_url": "/images/chair.jpg",
+      "rental_status": "예약가능",
+      "usage_precautions": "설치 장소를 확인하고, 사용 후 완전히 건조해 보관해 주세요."
+    },
+    {
+      "itemid": "item-023",
+      "item_name": "스팀 청소기",
+      "category_id": "HOME",
+      "description": "가정용 스팀 청소기",
+      "condition": "사용감 있음",
+      "daily_price": 7000,
+      "image_url": "/images/cleaner.jpg",
+      "rental_status": "대여중",
+      "usage_precautions": "사용 전 물통과 전원선을 확인하고, 어린이 손이 닿지 않게 사용해 주세요."
+    }
+  ]
+}
