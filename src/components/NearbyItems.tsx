@@ -4,15 +4,25 @@ import RentalCard from './RentalCard'
 type NearbyItemsProps = {
   items: NearbyItem[]
   hasItems: boolean
+  isLoading: boolean
+  error: string | null
+  onRetry: () => void
 }
 
-function formatDistance(distanceKm: number) {
+function formatDistance(distanceKm: number | null) {
+  if (distanceKm === null) return '거리 미제공'
   return distanceKm < 1
     ? `${Math.round(distanceKm * 1000)}m`
     : `${distanceKm}km`
 }
 
-export default function NearbyItems({ items, hasItems }: NearbyItemsProps) {
+export default function NearbyItems({
+  items,
+  hasItems,
+  isLoading,
+  error,
+  onRetry,
+}: NearbyItemsProps) {
   return (
     <section
       className="nearby-items-section"
@@ -31,7 +41,18 @@ export default function NearbyItems({ items, hasItems }: NearbyItemsProps) {
             총 {items.length}개
           </p>
         </div>
-        {!hasItems ? (
+        {isLoading ? (
+          <p className="nearby-search-empty" role="status">
+            물품 목록을 불러오는 중...
+          </p>
+        ) : error ? (
+          <div className="nearby-list-error" role="alert">
+            <p>{error}</p>
+            <button className="nearby-search-reset" type="button" onClick={onRetry}>
+              다시 시도
+            </button>
+          </div>
+        ) : !hasItems ? (
           <p className="nearby-search-empty" role="status">
             등록된 물품이 없습니다.
           </p>
@@ -52,6 +73,7 @@ export default function NearbyItems({ items, hasItems }: NearbyItemsProps) {
                 dailyPrice: item.dailyPrice.toLocaleString('ko-KR'),
                 status: item.status,
                 illustration: item.illustration,
+                imageUrl: item.imageUrl,
               }
 
               return <RentalCard item={cardItem} key={item.itemid} />

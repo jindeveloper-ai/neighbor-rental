@@ -6,10 +6,11 @@ export default function ProductDetailInfo({
 }: {
   item: RentalDetailRecord
 }) {
+  const rentalStatus = item.rental_status ?? '대여가능'
   const rentalStatusClass =
-    item.rental_status === '대여가능'
+    rentalStatus === '대여가능'
       ? 'is-available'
-      : item.rental_status === '예약가능'
+      : rentalStatus === '예약가능'
         ? 'is-reservable'
         : 'is-rented'
 
@@ -26,7 +27,7 @@ export default function ProductDetailInfo({
           {item.condition}
         </span>
         <span className={`product-rental-status ${rentalStatusClass}`}>
-          {item.rental_status}
+          {rentalStatus}
         </span>
       </div>
       <p className="product-detail-id">물품 코드: {item.itemid}</p>
@@ -36,7 +37,7 @@ export default function ProductDetailInfo({
         className="product-usage-precautions"
       >
         <h2>사용 시 주의 사항</h2>
-        <p>{item.usage_precautions}</p>
+        <p>{item.usage_precautions ?? '등록된 주의 사항이 없습니다.'}</p>
       </section>
       <dl className="product-detail-facts">
         <div>

@@ -14,6 +14,32 @@ function isRentalStatus(value: string): value is RentalStatus {
   return value === '대여가능' || value === '예약가능' || value === '대여중'
 }
 
+export type RentalItemRow = {
+  item_id: string
+  item_name: string
+  category_id: string
+  description: string
+  condition: string
+  daily_price: number
+  image_url: string
+}
+
+export function mapRentalItemRow(row: RentalItemRow): RentalDetailRecord {
+  if (!isRentalCondition(row.condition)) {
+    throw new Error(`Unknown rental condition: ${row.condition}`)
+  }
+
+  return {
+    itemid: row.item_id,
+    item_name: row.item_name,
+    category_id: row.category_id,
+    description: row.description,
+    condition: row.condition,
+    daily_price: row.daily_price,
+    image_url: row.image_url,
+  }
+}
+
 export const rentalDetailItems: RentalDetailRecord[] = itemsData.items.map(
   (item) => {
     const condition = item.condition
@@ -36,8 +62,10 @@ export const rentalDetailItems: RentalDetailRecord[] = itemsData.items.map(
 const categoryLabels: Record<string, string> = {
   TOOL: '공구',
   CAMPING: '캠핑',
+  APPLIANCE: '가전',
   ELECTRONICS: '전자기기',
   HOME: '생활용품',
+  ETC: '기타',
 }
 
 const categoryIllustrations: Record<string, RentalIllustration> = {

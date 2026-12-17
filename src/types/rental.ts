@@ -1,4 +1,12 @@
-export const rentalCategories = ['전체', '공구', '캠핑', '전자기기', '생활용품'] as const
+export const rentalCategories = [
+  '전체',
+  '공구',
+  '캠핑',
+  '가전',
+  '전자기기',
+  '생활용품',
+  '기타',
+] as const
 export const rentalDistances = [1, 2, 3, 4, 5] as const
 
 export type RentalStatus = '대여가능' | '예약가능' | '대여중'
@@ -30,12 +38,13 @@ export type NearbyItem = {
   itemid: string
   category: RentalCategory
   neighborhood: string
-  distanceKm: number
+  distanceKm: number | null
   name: string
   description: string
   dailyPrice: number
   status: RentalStatus
   illustration: RentalIllustration
+  imageUrl?: string
 }
 
 export type RentalCardItem = {
@@ -48,6 +57,7 @@ export type RentalCardItem = {
   dailyPrice: string
   status: RentalStatus
   illustration: RentalIllustration
+  imageUrl?: string
 }
 
 export type RentalCondition = '새 상품 수준' | '양호' | '사용감 있음'
@@ -60,8 +70,8 @@ export type RentalDetailRecord = {
   condition: RentalCondition
   daily_price: number
   image_url: string
-  rental_status: RentalStatus
-  usage_precautions: string
+  rental_status?: RentalStatus
+  usage_precautions?: string
 }
 
 export type RentalPeriod = {

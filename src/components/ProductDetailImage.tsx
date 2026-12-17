@@ -14,7 +14,7 @@ export default function ProductDetailImage({
 
   return (
     <div className={`product-detail-image product-detail-image-${variant}`}>
-      {imageFailed ? (
+      {imageFailed || !item.image_url ? (
         <ProductIllustration
           illustration={getRentalIllustration(item.category_id)}
         />

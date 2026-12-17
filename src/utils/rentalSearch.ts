@@ -13,7 +13,8 @@ export function filterNearbyItems(
     const searchableText = `${item.name} ${item.description}`.toLocaleLowerCase()
     const matchesKeyword = searchableText.includes(normalizedKeyword)
     const matchesCategory = category === '전체' || item.category === category
-    const matchesDistance = distance === 'all' || item.distanceKm <= distance
+    const matchesDistance =
+      distance === 'all' || item.distanceKm === null || item.distanceKm <= distance
 
     return matchesKeyword && matchesCategory && matchesDistance
   })
@@ -33,8 +34,10 @@ export function readSearchFilters(search: string): SearchFilters {
     ALL: '전체',
     TOOL: '공구',
     CAMPING: '캠핑',
+    APPLIANCE: '가전',
     ELECTRONICS: '전자기기',
     HOME: '생활용품',
+    ETC: '기타',
   }
   const category =
     rentalCategories.find((option) => option === params.get('category')) ??

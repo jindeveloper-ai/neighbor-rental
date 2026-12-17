@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { RentalCardItem } from '../types/rental'
 import ProductIllustration from './ProductIllustration'
 
 export default function RentalCard({ item }: { item: RentalCardItem }) {
+  const [imageFailed, setImageFailed] = useState(false)
   const statusClass =
     item.status === '대여가능'
       ? 'available'
@@ -21,7 +23,16 @@ export default function RentalCard({ item }: { item: RentalCardItem }) {
     >
       <article className="rental-card">
         <div className="rental-card-image">
-          <ProductIllustration illustration={item.illustration} />
+          {item.imageUrl && !imageFailed ? (
+            <img
+              className="rental-card-photo"
+              src={item.imageUrl}
+              alt={item.name}
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <ProductIllustration illustration={item.illustration} />
+          )}
         </div>
         <div className="rental-card-content">
           <div className="rental-card-meta">

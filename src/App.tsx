@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
 import Footer from './components/Footer'
@@ -8,14 +8,52 @@ import NearbyItems from './components/NearbyItems'
 import NearbySearch from './components/NearbySearch'
 import RentalDetailPage from './components/RentalDetailPage'
 import Recommendations from './components/Recommendations'
+import RegisterItemPage from './components/RegisterItemPage'
 import WishlistPage from './components/WishlistPage'
 import { AuthProvider } from './context/AuthProvider'
 import { WishlistProvider } from './context/WishlistProvider'
-import { nearbyItems } from './data/rentals'
-import type { SearchFilters } from './types/rental'
+import { getRentalIllustration } from './utils/rentalDetails'
+import { getErrorMessage } from './utils/errorMessage'
+import type { NearbyItem, RentalCategory, RentalStatus, SearchFilters } from './types/rental'
 import { buildSearchUrl, filterNearbyItems, readSearchFilters } from './utils/rentalSearch'
 
 const AuthPage = lazy(() => import('./components/AuthPage'))
+
+type RentalItemRow = {
+  item_id: string
+  item_name: string
+  category_id: string
+  description: string
+  daily_price: number
+  image_url: string
+}
+
+const categoryLabels: Record<string, RentalCategory> = {
+  TOOL: '공구',
+  CAMPING: '캠핑',
+  APPLIANCE: '가전',
+  HOME: '생활용품',
+  ETC: '기타',
+  ELECTRONICS: '전자기기',
+}
+
+function mapRentalItem(row: RentalItemRow): NearbyItem {
+  const category = categoryLabels[row.category_id] ?? '기타'
+  const status: RentalStatus = '대여가능'
+
+  return {
+    itemid: row.item_id,
+    category,
+    neighborhood: '동네',
+    distanceKm: null,
+    name: row.item_name,
+    description: row.description,
+    dailyPrice: row.daily_price,
+    status,
+    illustration: getRentalIllustration(row.category_id),
+    imageUrl: row.image_url,
+  }
+}
 
 function HomePage() {
   const location = useLocation()
@@ -32,13 +70,46 @@ function HomePage() {
     useState<SearchFilters['category']>(initialSearchFilters.category)
   const [selectedDistance, setSelectedDistance] =
     useState<SearchFilters['distance']>(initialSearchFilters.distance)
+  const [rentalItems, setRentalItems] = useState<NearbyItem[]>([])
+  const [isItemsLoading, setIsItemsLoading] = useState(true)
+  const [itemsError, setItemsError] = useState<string | null>(null)
 
   const filteredNearbyItems = filterNearbyItems(
-    nearbyItems,
+    rentalItems,
     appliedSearchKeyword,
     selectedCategory,
     selectedDistance,
   )
+
+  const loadRentalItems = useCallback(async (isRetry = false) => {
+    if (isRetry) {
+      setIsItemsLoading(true)
+      setItemsError(null)
+    }
+    try {
+      const { supabaseClient } = await import('./lib/supabseClient')
+      const { data, error } = await supabaseClient
+        .from('rental_items')
+        .select('*')
+        .order('created_at', { ascending: false })
+
+      if (error) throw error
+      setRentalItems((data as RentalItemRow[]).map(mapRentalItem))
+    } catch (error) {
+      const message = getErrorMessage(error)
+      setItemsError(
+        message
+          ? `물품 목록을 불러오지 못했습니다: ${message}`
+          : '물품 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.',
+      )
+    } finally {
+      setIsItemsLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void Promise.resolve().then(() => loadRentalItems())
+  }, [loadRentalItems])
 
   const resetSearch = () => {
     setSearchKeyword('')
@@ -83,7 +154,13 @@ function HomePage() {
           onDistanceChange={setSelectedDistance}
           onReset={resetSearch}
         />
-        <NearbyItems items={filteredNearbyItems} hasItems={nearbyItems.length > 0} />
+        <NearbyItems
+          items={filteredNearbyItems}
+          hasItems={rentalItems.length > 0}
+          isLoading={isItemsLoading}
+          error={itemsError}
+          onRetry={() => void loadRentalItems(true)}
+        />
       </main>
       <Footer />
     </>
@@ -116,6 +193,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/items/:itemid" element={<RentalDetailPage />} />
             <Route path="/wishlist" element={<WishlistPage />} />
+            <Route path="/register" element={<RegisterItemPage />} />
             <Route
               path="/auth"
               element={
