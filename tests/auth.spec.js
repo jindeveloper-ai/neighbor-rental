@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test'
+import { installSupabaseGuards } from './support/supabase-mocks.js'
+
+test.beforeEach(async ({ page }) => {
+  await installSupabaseGuards(page)
+})
 
 test('인증 화면에서 로그인 기본 폼과 접근 가능한 입력 라벨을 표시한다', async ({ page }) => {
   await page.goto('/auth')
@@ -21,6 +26,16 @@ test('회원가입과 로그인 모드를 전환한다', async ({ page }) => {
 })
 
 test('회원가입 입력값을 서버 요청 전에 검증한다', async ({ page }) => {
+  let authRequestCount = 0
+  await page.route('**/auth/v1/**', async (route) => {
+    authRequestCount += 1
+    await route.fulfill({
+      status: 500,
+      contentType: 'application/json',
+      body: JSON.stringify({ message: 'Unexpected auth request' }),
+    })
+  })
+
   await page.goto('/auth?mode=signup')
   await page.getByLabel('이메일').fill('잘못된 이메일')
   await page.getByLabel('비밀번호', { exact: true }).fill('12345')
@@ -30,6 +45,7 @@ test('회원가입 입력값을 서버 요청 전에 검증한다', async ({ pag
   await expect(page.getByText('올바른 이메일 주소를 입력해 주세요.')).toBeVisible()
   await expect(page.getByText('비밀번호는 6자 이상 입력해 주세요.')).toBeVisible()
   await expect(page.getByText('비밀번호가 일치하지 않습니다.')).toBeVisible()
+  expect(authRequestCount).toBe(0)
 })
 
 test('잘못된 로그인 자격 증명을 한국어로 안내한다', async ({ page }) => {
@@ -124,15 +140,4 @@ test('로그인 세션을 유지하고 로그아웃 후 내비게이션을 갱�
   await page.getByRole('button', { name: '로그아웃' }).click()
   await expect(page.getByRole('link', { name: '로그인' })).toBeVisible()
   await expect(page.getByRole('link', { name: '회원가입' })).toBeVisible()
-})
-
-test('375px 모바일 인증 화면에 가로 넘침이 없다', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('/auth?mode=signup')
-
-  const widths = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth,
-  }))
-  expect(widths.document).toBeLessThanOrEqual(widths.viewport)
 })

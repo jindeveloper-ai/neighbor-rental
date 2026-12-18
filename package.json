@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:e2e": "playwright test",
+    "test:e2e:ci": "playwright test tests/auth.spec.js tests/register-item.spec.js tests/ci-list.spec.js tests/ci-detail.spec.js tests/ci-wishlist.spec.js tests/ci-resilience.spec.js",
     "test:report": "node scripts/generate-qa-report.mjs"
   },
   "dependencies": {
